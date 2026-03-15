@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>갈등관리 유형 진단</title>
+  <meta name="description" content="25개 문항으로 나의 갈등관리 스타일을 파악하고 효과적인 소통 방법을 발견하세요." />
+  <meta property="og:title" content="갈등관리 유형 진단" />
+  <meta property="og:description" content="경쟁형·협력형·타협형·회피형·순응형 중 나의 유형은?" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --surface2: #f0eeeb;
+      --border: rgba(0,0,0,0.09);
+      --border-md: rgba(0,0,0,0.15);
+      --text-1: #1a1917;
+      --text-2: #5a5854;
+      --text-3: #9a9894;
+      --purple: #5b3fd4;
+      --purple-light: #ede9fe;
+      --purple-mid: #7c5cfc;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 680px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    .screen { display: none; animation: fadeUp .35s ease both; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── INTRO ── */
+    .intro-hero {
+      background: linear-gradient(145deg, #3b2ab8 0%, #6b3de0 55%, #9b59f5 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px 32px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .intro-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .intro-hero .hero-emoji { font-size: 52px; margin-bottom: 14px; display: block; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+    .intro-hero h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .intro-hero p { font-size: 14px; opacity: 0.88; line-height: 1.75; max-width: 420px; margin: 0 auto; }
+
+    .type-pills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; margin-top: 20px;
+    }
+    .type-pill {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px; font-weight: 500;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .guide-card .guide-title {
+      font-size: 12px; font-weight: 700; color: var(--text-3);
+      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .scale-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scale-item { display: flex; align-items: center; gap: 7px; }
+    .scale-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .scale-item span { font-size: 12px; color: var(--text-2); }
+
+    .btn-primary {
+      width: 100%; padding: 17px;
+      background: linear-gradient(135deg, #4a35c8, #7c5cfc);
+      color: #fff; border: none; border-radius: var(--radius-md);
+      font-size: 16px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: all .2s;
+      box-shadow: 0 4px 20px rgba(92,63,212,0.35);
+      letter-spacing: -0.2px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(92,63,212,0.45); }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* ── QUIZ ── */
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .progress-meta .q-num-label {
+      font-size: 13px; font-weight: 700; color: var(--purple);
+    }
+    .progress-meta .q-pct { font-size: 12px; color: var(--text-3); }
+    .progress-track {
+      height: 7px; background: var(--surface2);
+      border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4a35c8, #9b59f5);
+      border-radius: 4px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-tag {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .q-text { font-size: 16px; font-weight: 500; line-height: 1.7; color: var(--text-1); }
+
+    .options-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin-bottom: 18px; }
+    .opt-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 12px 4px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer; transition: all .18s;
+      font-family: inherit;
+    }
+    .opt-btn:hover { border-color: var(--purple-mid); background: var(--purple-light); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .opt-btn.selected { border-color: var(--purple); background: var(--purple-light); box-shadow: 0 0 0 3px rgba(124,92,252,0.15); }
+    .opt-btn .circle {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+    }
+    .opt-btn .opt-label { font-size: 9.5px; color: var(--text-2); text-align: center; line-height: 1.3; word-break: keep-all; }
+    .opt-btn.selected .opt-label { color: var(--purple); font-weight: 600; }
+
+    .nav-row { display: flex; gap: 10px; }
+    .btn-ghost {
+      flex: 1; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border-md);
+      border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; font-family: inherit;
+      color: var(--text-2); cursor: pointer; transition: all .15s;
+    }
+    .btn-ghost:hover { background: var(--surface2); }
+    .btn-go {
+      flex: 2; padding: 14px;
+      background: linear-gradient(135deg, #4a35c8, #7c5cfc);
+      border: none; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 700; font-family: inherit;
+      color: #fff; cursor: pointer; transition: all .2s;
+    }
+    .btn-go:hover { opacity: .92; }
+    .btn-go:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    /* ── RESULT ── */
+    .result-hero {
+      border-radius: var(--radius-lg);
+      padding: 30px 24px 26px;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .result-hero::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .result-hero .hero-icon { font-size: 42px; margin-bottom: 12px; display: block; }
+    .result-hero .type-label { font-size: 11px; opacity: .75; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+    .result-hero .type-name { font-size: 30px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
+    .result-hero .type-sub { font-size: 13px; opacity: .9; line-height: 1.65; }
+
+    .axis-section { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .axis-row { }
+    .axis-meta { display: flex; justify-content: space-between; font-size: 11px; opacity: .8; margin-bottom: 5px; }
+    .axis-track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+    .axis-fill { height: 100%; background: rgba(255,255,255,0.85); border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1) .3s; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 11px; font-weight: 700; color: var(--text-3);
+      letter-spacing: 0.8px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* score bars */
+    .score-list { display: flex; flex-direction: column; gap: 9px; }
+    .score-row { display: flex; align-items: center; gap: 10px; }
+    .score-name { width: 52px; font-size: 13px; font-weight: 600; color: var(--text-1); flex-shrink: 0; }
+    .score-track { flex: 1; height: 9px; background: var(--surface2); border-radius: 5px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 5px; transition: width .9s cubic-bezier(.4,0,.2,1) .4s; }
+    .score-val { width: 26px; font-size: 12px; font-weight: 700; text-align: right; flex-shrink: 0; }
+    .rank-tag { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 700; flex-shrink: 0; }
+    .rank-gold { background: #fef3c7; color: #92400e; }
+    .rank-silver { background: #e0e7ff; color: #3730a3; }
+
+    /* two-col grid */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .two-col .card { margin-bottom: 0; }
+
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .feature-list li { font-size: 13px; color: var(--text-1); line-height: 1.55; display: flex; gap: 7px; }
+    .feature-list li::before { content: '✦'; color: var(--purple); font-size: 9px; flex-shrink: 0; margin-top: 4px; }
+
+    .pros-cons { display: flex; flex-direction: column; gap: 10px; }
+    .pros-cons-block .label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .pros-cons-block .label.green { color: #059669; }
+    .pros-cons-block .label.red { color: #dc2626; }
+    .pros-cons-block ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .pros-cons-block ul li { font-size: 12px; color: var(--text-1); display: flex; gap: 6px; }
+    .pros-cons-block ul li::before { content: '—'; opacity: .4; flex-shrink: 0; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { font-size: 11px; padding: 4px 11px; border-radius: 100px; font-weight: 600; }
+
+    /* dialogs */
+    .dialog-bubble {
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 13px; line-height: 1.7;
+      color: var(--text-1);
+      margin-bottom: 8px;
+      border-left: 3px solid var(--purple);
+      position: relative;
+    }
+    .dialog-bubble:last-child { margin-bottom: 0; }
+
+    /* situation */
+    .sit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sit-block { background: var(--surface2); border-radius: var(--radius-sm); padding: 12px 14px; }
+    .sit-block .sit-label { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 6px; }
+    .sit-block p { font-size: 12px; color: var(--text-1); line-height: 1.55; }
+
+    .btn-retry {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #4a35c8, #7c5cfc);
+      color: #fff; border: none; border-radius: var(--radius-md);
+      font-size: 15px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: all .2s;
+      box-shadow: 0 4px 20px rgba(92,63,212,0.3);
+      margin-top: 4px;
+    }
+    .btn-retry:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(92,63,212,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 11px; color: var(--text-3);
+      margin-top: 32px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .intro-hero h1 { font-size: 22px; }
+      .two-col { grid-template-columns: 1fr; }
+      .sit-grid { grid-template-columns: 1fr; }
+      .options-grid { gap: 5px; }
+      .opt-btn .circle { width: 26px; height: 26px; font-size: 11px; }
+      .opt-btn .opt-label { font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── INTRO ── -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-hero">
+      <span class="hero-emoji">🧭</span>
+      <h1>갈등관리 유형 진단</h1>
+      <p>25개 문항에 응답하여 나의 갈등관리 스타일을 파악하고<br>효과적인 소통 방법을 발견하세요.</p>
+      <div class="type-pills">
+        <span class="type-pill">🏆 경쟁형</span>
+        <span class="type-pill">🤝 협력형</span>
+        <span class="type-pill">⚖️ 타협형</span>
+        <span class="type-pill">⏸ 회피형</span>
+        <span class="type-pill">🕊 순응형</span>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-title">응답 기준</div>
+      <div class="scale-row">
+        <div class="scale-item"><div class="scale-dot" style="background:#94a3b8">①</div><span>전혀 그렇지 않다</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:#64748b">②</div><span>그렇지 않다</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:#6366f1">③</div><span>보통이다</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:#8b5cf6">④</div><span>그런 편이다</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:#7c3aed">⑤</div><span>매우 그렇다</span></div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">진단 시작하기 →</button>
+
+    <footer>
+      갈등관리 유형 진단 · Thomas-Kilmann 갈등관리 모델 기반
+    </footer>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="q-num-label" id="q-counter">1 / 25</span>
+        <span class="q-pct" id="q-pct">0% 완료</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag" id="q-tag">문항 1</div>
+      <div class="q-text" id="q-text"></div>
+    </div>
+
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="nav-row">
+      <button class="btn-ghost" id="btn-prev" onclick="prevQ()" style="display:none">← 이전</button>
+      <button class="btn-go" id="btn-go" onclick="nextQ()" disabled>다음 →</button>
+    </div>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero" id="result-hero">
+      <span class="hero-icon" id="res-icon"></span>
+      <div class="type-label">나의 갈등관리 유형</div>
+      <div class="type-name" id="res-name"></div>
+      <div class="type-sub" id="res-sub"></div>
+      <div class="axis-section">
+        <div class="axis-row">
+          <div class="axis-meta"><span>자기주장</span><span id="ax-self-lbl"></span></div>
+          <div class="axis-track"><div class="axis-fill" id="ax-self" style="width:0%"></div></div>
+        </div>
+        <div class="axis-row">
+          <div class="axis-meta"><span>타인수용</span><span id="ax-other-lbl"></span></div>
+          <div class="axis-track"><div class="axis-fill" id="ax-other" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 점수 -->
+    <div class="card">
+      <div class="card-title">유형별 점수</div>
+      <div class="score-list" id="score-list"></div>
+    </div>
+
+    <!-- 특징 + 장단점 -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">주요 특징</div>
+        <ul class="feature-list" id="feature-list"></ul>
+        <div class="tag-row" id="tag-row"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">장단점</div>
+        <div class="pros-cons" id="pros-cons"></div>
+      </div>
+    </div>
+
+    <!-- 소통 스타일 -->
+    <div class="card">
+      <div class="card-title">유형 분석을 통한 소통 스타일</div>
+      <div class="sit-grid" id="sit-grid"></div>
+    </div>
+
+    <!-- 대화 예시 -->
+    <div class="card">
+      <div class="card-title">실제 대화 예시</div>
+      <div id="dialogs"></div>
+    </div>
+
+    <button class="btn-retry" onclick="retryQuiz()">🔄 다시 진단하기</button>
+
+    <footer>갈등관리 유형 진단 · Thomas-Kilmann 갈등관리 모델 기반</footer>
+  </div>
+</div>
+
+<script>
+/* ─────────── DATA ─────────── */
+const QUESTIONS = [
+  "나는 긴장을 초래할 수 있는 사항은 가급적이면 피한다.",
+  "나는 나의 의견을 강력히 주장한다.",
+  "나는 나의 입장을 관철하려고 노력한다.",
+  "나는 다른 사람이 책임지고 문제를 해결하도록 할 때가 많다.",
+  "나는 대부분의 경우, 모두가 만족할 수 있도록 노력한다.",
+  "나는 모든 관심사와 문제를 즉각 공개한다.",
+  "나는 목표를 추진하는데 확고한 편이다.",
+  "나는 상대방과 내 입장의 중간을 찾으려고 노력한다.",
+  "나는 상대에게 나의 생각을 말한 후 상대 의견을 묻는다.",
+  "나는 상대에게 내 입장의 장점을 납득시키려고 노력한다.",
+  "나는 절충안을 찾으려고 노력한다.",
+  "나는 상대방의 기분을 상하지 않도록 노력한다.",
+  "나는 상대방의 의견을 존중하기 위해 나의 의견을 포기할 때가 종종 있다.",
+  "나는 상대방도 절충안에 동의할 수 있도록 노력한다.",
+  "나는 상대방의 입장이 매우 중요하다고 생각하면 그의 의견을 수용하려고 노력한다.",
+  "나는 쌍방에게 이익과 손해를 공정하게 배분하려고 한다.",
+  "나는 의견 차이에 대해서 항상 신경을 쓸 필요는 없다고 생각한다.",
+  "나는 의견이 상충될 때 타협하는 것보다 상대에게 양보하는 편이다.",
+  "나는 상대와 의견 차이가 생기면 즉각 해결하려고 노력한다.",
+  "나는 절충안을 먼저 제의한다.",
+  "나는 상대방에게 내 입장의 타당성과 유용성을 설명하려고 노력한다.",
+  "나는 항상 문제를 단도직입적으로 논의하려는 경향이 있다.",
+  "나는 타협을 시도할 때, 상대의 의견을 존중하려고 노력한다.",
+  "나는 혼자 생각해 볼 여유를 가질 때까지 문제를 미룬다.",
+  "상대방이 나의 입장의 일부를 수용한다면, 나도 상대방 입장의 일부를 수용한다."
+];
+
+const TYPE_MAP = {
+  경쟁형: [2,3,7,10,21],
+  협력형: [5,6,9,19,22],
+  타협형: [8,11,14,16,20],
+  회피형: [1,4,17,24,25],
+  순응형: [12,13,15,18,23]
+};
+
+const TYPE_ORDER = ['경쟁형','협력형','타협형','회피형','순응형'];
+
+const TYPE_COLORS = {
+  경쟁형: { bar:'#DC2626', gradient:'linear-gradient(145deg,#b91c1c,#dc2626,#ef4444)' },
+  협력형: { bar:'#059669', gradient:'linear-gradient(145deg,#065f46,#059669,#10b981)' },
+  타협형: { bar:'#D97706', gradient:'linear-gradient(145deg,#92400e,#d97706,#f59e0b)' },
+  회피형: { bar:'#4F46E5', gradient:'linear-gradient(145deg,#3730a3,#4f46e5,#6366f1)' },
+  순응형: { bar:'#7C3AED', gradient:'linear-gradient(145deg,#5b21b6,#7c3aed,#a78bfa)' }
+};
+
+const TYPE_INFO = {
+  경쟁형: {
+    icon:'🏆',
+    tagline:'자기주장은 높고 타인수용은 낮은 Win-Lose 유형',
+    selfAxis:'높음', otherAxis:'낮음', selfPct:88, otherPct:18,
+    tags:['#Win-Lose','#주도적 해결','#결과 지향적'],
+    tagStyle:'background:#fee2e2;color:#991b1b',
+    features:[
+      '자신의 목표와 입장을 강력히 관철시키는 방식',
+      '결과와 성과 달성에 집중하는 접근법'
+    ],
+    pros:['빠른 의사결정 가능','긴급 상황에서 신속한 리더십','명확한 방향 제시'],
+    cons:['관계 손상 위험','상대방 의견 무시 가능성','장기적 신뢰 훼손'],
+    dialogs:[
+      '"이 문제는 우리 팀의 성과와 직결되므로 중요한 사안입니다. 제가 방안대로 진행하겠습니다."',
+      '"지금은 빠른 결정이 필요한 상황입니다. 제가 책임지고 추진하겠습니다."'
+    ],
+    sits:[
+      { label:'효과적 상황', color:'#059669', text:'빠른 결정이 필요한 긴급 상황, 위기 시 리더십 발휘' },
+      { label:'주의할 상황', color:'#DC2626', text:'장기 신뢰 관계가 중요한 파트너십, 팀 합의가 필요한 경우' },
+      { label:'최적 사용', color:'#D97706', text:'불가피한 결정이나 비용이 큰 지연을 방지해야 할 때' },
+      { label:'피해야 할 때', color:'#6366F1', text:'상대방과 지속적으로 협력해야 하는 상황' }
+    ]
+  },
+  협력형: {
+    icon:'🤝',
+    tagline:'자기주장과 협력 모두 높은 Win-Win 유형',
+    selfAxis:'높음', otherAxis:'높음', selfPct:85, otherPct:85,
+    tags:['#Win-Win','#창의적 해결','#신뢰 구축'],
+    tagStyle:'background:#d1fae5;color:#065f46',
+    features:[
+      '양측의 관심사를 모두 충족시키는 방식 추구',
+      '창의적 문제 해결과 근본적 갈등 해소에 초점'
+    ],
+    pros:['깊은 신뢰관계 형성','지속가능한 합의 도출','혁신적 해결책 발견'],
+    cons:['상당한 시간과 에너지 소요','긴급 상황에 비효율','복잡한 과정 필요'],
+    dialogs:[
+      '"서로의 관심사를 모두 충족시킬 수 있는 방법을 함께 찾아보겠습니다."',
+      '"우리 모두에게 이익이 되는 해결책이 분명히 있을 것 같습니다."'
+    ],
+    sits:[
+      { label:'효과적 상황', color:'#059669', text:'중대한 문제의 통합적 해결 필요, 다양한 아이디어 결합이 중요한 경우' },
+      { label:'주의할 상황', color:'#DC2626', text:'시간이 촉박하거나 단순 명확한 사안' },
+      { label:'최적 사용', color:'#D97706', text:'복잡한 문제에 통합적 해결책이 필요한 경우' },
+      { label:'피해야 할 때', color:'#6366F1', text:'즉각적 결정이 필요한 위기, 단순하고 명확한 이슈' }
+    ]
+  },
+  타협형: {
+    icon:'⚖️',
+    tagline:'자기주장과 타인수용이 중간 수준인 절충형 유형',
+    selfAxis:'중간', otherAxis:'중간', selfPct:52, otherPct:52,
+    tags:['#상호 양보','#부분 만족','#절충안'],
+    tagStyle:'background:#fef3c7;color:#92400e',
+    features:[
+      '양측 모두 부분적인 만족을 얻는 절충안 도출',
+      '상호 양보를 통해 빠르게 합의점 찾기'
+    ],
+    pros:['신속한 문제 해결','관계 손상 최소화','실용적 합의 도달'],
+    cons:['최적 솔루션 도출 어려움','양측 모두 완전한 만족 부재','임시방편적 성격'],
+    dialogs:[
+      '"서로 양보할 부분을 찾아볼까요?"',
+      '"우선순위를 정하고 핵심 요사항부터 논의해 보는 것이 어떨까요?"'
+    ],
+    sits:[
+      { label:'효과적 상황', color:'#059669', text:'시간적 제약이 있는 의사결정, 동등한 협상력을 가진 상대와 협상' },
+      { label:'주의할 상황', color:'#DC2626', text:'근본적 해결이 필요한 핵심 갈등, 창의적 혁신이 필요한 상황' },
+      { label:'최적 사용', color:'#D97706', text:'복잡한 이슈의 임시 해결책이 필요한 경우' },
+      { label:'피해야 할 때', color:'#6366F1', text:'한쪽이 명백히 옳거나 장기적 관계가 더 중요한 상황' }
+    ]
+  },
+  회피형: {
+    icon:'⏸',
+    tagline:'자기주장과 협력 모두 낮은 유형',
+    selfAxis:'낮음', otherAxis:'낮음', selfPct:15, otherPct:15,
+    tags:['#소극적','#시간 확보','#냉각기 확보'],
+    tagStyle:'background:#e0e7ff;color:#3730a3',
+    features:[
+      '갈등 자체를 피하거나 다른 곳에 이슈를 위임',
+      '문제의 직접 해결보다 시간을 두고 자연스러운 해소를 기대'
+    ],
+    pros:['불필요한 갈등 감소','긴장 완화 효과','적절한 시기 조정 가능'],
+    cons:['중요 문제 해결 지연','관계 손상 방치','신뢰 저하 위험'],
+    dialogs:[
+      '"지금은 적절한 시기가 아닌 것 같습니다. 나중에 다시 논의하는 게 어떨까요?"',
+      '"더 많은 정보를 수집한 후 이 문제에 대해 다시 이야기하면 좋겠습니다."'
+    ],
+    sits:[
+      { label:'효과적 상황', color:'#059669', text:'감정이 격해진 상황에서 냉각기가 필요할 때, 결정을 위한 정보 수집이 필요한 경우' },
+      { label:'주의할 상황', color:'#DC2626', text:'즉각적 해결이 필요한 긴급한 갈등, 방치 시 악화되는 중요 문제' },
+      { label:'최적 사용', color:'#D97706', text:'제3자가 적합할 때, 냉각기가 명백히 필요한 경우' },
+      { label:'피해야 할 때', color:'#6366F1', text:'모든 당사자가 결정 기대할 때, 중요 원칙이 걸린 문제' }
+    ]
+  },
+  순응형: {
+    icon:'🕊',
+    tagline:'자기주장은 낮고 협력은 높은 관계 중심 유형',
+    selfAxis:'낮음', otherAxis:'높음', selfPct:15, otherPct:85,
+    tags:['#관계중심','#양보전략','#갈등완화'],
+    tagStyle:'background:#ede9fe;color:#5b21b6',
+    features:[
+      '타인의 요구를 우선시하는 양보 전략',
+      '관계 유지와 신뢰 구축에 초점'
+    ],
+    pros:['갈등 완화 효과','관계 개선 및 유지','상대방 중요감 제공'],
+    cons:['자기 이익 저하','주장력 약화','의견 무시 가능성'],
+    dialogs:[
+      '"당신의 의견이 맞는 것 같습니다. 그대로 진행하시죠."',
+      '"내 생각보다는 당신의 아이디어가 더 나을 것 같습니다."'
+    ],
+    sits:[
+      { label:'효과적 상황', color:'#059669', text:'관계 회복이 최우선 과제일 때, 상대 이익이 중요할 때' },
+      { label:'주의할 상황', color:'#DC2626', text:'자신의 이익 보호가 중요한 협상, 중요한 원칙이나 가치가 걸린 문제' },
+      { label:'최적 사용', color:'#D97706', text:'상대의 시행착오를 통해 스스로 깨달아야 할 때' },
+      { label:'피해야 할 때', color:'#6366F1', text:'자신이 옳을 때, 장기적으로 양보가 상대를 방치하는 경우' }
+    ]
+  }
+};
+
+const SCALE_COLORS = ['#94a3b8','#64748b','#6366f1','#8b5cf6','#7c3aed'];
+const SCALE_LABELS = ['전혀\n그렇지 않다','그렇지\n않다','보통이다','그런\n편이다','매우\n그렇다'];
+
+/* ─────────── STATE ─────────── */
+let currentQ = 0;
+let answers = new Array(25).fill(null);
+
+/* ─────────── HELPERS ─────────── */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ─────────── INTRO ─────────── */
+function startQuiz() {
+  currentQ = 0;
+  answers = new Array(25).fill(null);
+  renderQ();
+  showScreen('screen-quiz');
+}
+
+/* ─────────── QUIZ ─────────── */
+function renderQ() {
+  const n = currentQ + 1;
+  document.getElementById('q-counter').textContent = n + ' / 25';
+  document.getElementById('q-pct').textContent = Math.round((currentQ/25)*100) + '% 완료';
+  document.getElementById('progress-fill').style.width = ((currentQ/25)*100) + '%';
+  document.getElementById('q-tag').textContent = '문항 ' + n;
+  document.getElementById('q-text').textContent = QUESTIONS[currentQ];
+
+  // options
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `
+      <div class="circle" style="background:${SCALE_COLORS[i-1]}">${i}</div>
+      <div class="opt-label">${SCALE_LABELS[i-1].replace('\n','<br>')}</div>
+    `;
+    btn.onclick = () => selectAns(i);
+    grid.appendChild(btn);
+  }
+
+  const btnPrev = document.getElementById('btn-prev');
+  const btnGo = document.getElementById('btn-go');
+  btnPrev.style.display = currentQ === 0 ? 'none' : '';
+  btnGo.disabled = answers[currentQ] === null;
+  btnGo.textContent = currentQ === 24 ? '결과 보기 →' : '다음 →';
+}
+
+function selectAns(val) {
+  answers[currentQ] = val;
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i + 1 === val);
+  });
+  document.getElementById('btn-go').disabled = false;
+}
+
+function nextQ() {
+  if (answers[currentQ] === null) return;
+  if (currentQ === 24) { showResult(); return; }
+  currentQ++;
+  renderQ();
+}
+
+function prevQ() {
+  if (currentQ === 0) return;
+  currentQ--;
+  renderQ();
+}
+
+/* ─────────── RESULT ─────────── */
+function calcScores() {
+  const s = {};
+  for (const [type, nums] of Object.entries(TYPE_MAP)) {
+    s[type] = nums.reduce((acc, n) => acc + (answers[n-1] || 0), 0);
+  }
+  return s;
+}
+
+function showResult() {
+  const scores = calcScores();
+  const sorted = TYPE_ORDER.slice().sort((a, b) => scores[b] - scores[a]);
+  const top = sorted[0];
+  const info = TYPE_INFO[top];
+  const col = TYPE_COLORS[top];
+
+  // hero
+  const hero = document.getElementById('result-hero');
+  hero.style.background = col.gradient;
+  document.getElementById('res-icon').textContent = info.icon;
+  document.getElementById('res-name').textContent = top;
+  document.getElementById('res-sub').textContent = info.tagline;
+  document.getElementById('ax-self-lbl').textContent = info.selfAxis;
+  document.getElementById('ax-other-lbl').textContent = info.otherAxis;
+  setTimeout(() => {
+    document.getElementById('ax-self').style.width = info.selfPct + '%';
+    document.getElementById('ax-other').style.width = info.otherPct + '%';
+  }, 100);
+
+  // score bars
+  const scoreList = document.getElementById('score-list');
+  scoreList.innerHTML = '';
+  sorted.forEach((type, idx) => {
+    const pct = Math.round((scores[type] / 25) * 100);
+    const row = document.createElement('div');
+    row.className = 'score-row';
+    row.innerHTML = `
+      <div class="score-name">${type}</div>
+      <div class="score-track"><div class="score-fill" style="background:${TYPE_COLORS[type].bar};width:0%" data-w="${pct}"></div></div>
+      <div class="score-val" style="color:${TYPE_COLORS[type].bar}">${scores[type]}</div>
+      ${idx === 0 ? '<span class="rank-tag rank-gold">1위</span>' : idx === 1 ? '<span class="rank-tag rank-silver">2위</span>' : '<span class="rank-tag" style="width:28px"></span>'}
+    `;
+    scoreList.appendChild(row);
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.score-fill').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 150);
+
+  // features + tags
+  const fl = document.getElementById('feature-list');
+  fl.innerHTML = info.features.map(f => `<li>${f}</li>`).join('');
+  const tr = document.getElementById('tag-row');
+  tr.innerHTML = info.tags.map(t => `<span class="tag" style="${info.tagStyle}">${t}</span>`).join('');
+
+  // pros cons
+  const pc = document.getElementById('pros-cons');
+  pc.innerHTML = `
+    <div class="pros-cons-block">
+      <div class="label green">장점</div>
+      <ul>${info.pros.map(p => `<li>${p}</li>`).join('')}</ul>
+    </div>
+    <div class="pros-cons-block">
+      <div class="label red">단점</div>
+      <ul>${info.cons.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  // situation grid
+  const sg = document.getElementById('sit-grid');
+  sg.innerHTML = info.sits.map(s => `
+    <div class="sit-block">
+      <div class="sit-label" style="color:${s.color}">${s.label}</div>
+      <p>${s.text}</p>
+    </div>
+  `).join('');
+
+  // dialogs
+  const dl = document.getElementById('dialogs');
+  dl.innerHTML = info.dialogs.map(d => `<div class="dialog-bubble">${d}</div>`).join('');
+
+  showScreen('screen-result');
+}
+
+function retryQuiz() {
+  showScreen('screen-intro');
+}
+</script>
+</body>
+</html>
